@@ -82,7 +82,7 @@ export interface Project {
   validationSummary?: ProjectValidationMetric[];
   validationNarrative?: string;
   architectureLayers?: ArchitectureLayer[];
-  coverImage: ProjectMediaItem;
+  coverImage?: ProjectMediaItem;
   secondaryPreviewImage?: ProjectMediaItem;
   gallery: ProjectMediaItem[];
   showLiveTokenSpecimen?: boolean;
@@ -129,12 +129,12 @@ export const projects: Project[] = [
     title: 'SAFE: Smart Earthquake Response System',
     shortTitle: 'SAFE',
     subtitle:
-      'Autonomous seismic alerting, encrypted cloud telemetry, and occupant check-in PWA for St. Benedict Hall, OLFU Valenzuela.',
+      'Battery-backed seismic sensor, Azure monitoring dashboard, and occupant check-in PWA built for a 5-story university building.',
     category: 'Web & Cloud',
     featured: true,
     featuredTier: 'hero',
     timeline: 'May 2026 to Dec 2026',
-    role: 'Programmer I (Lead Full-Stack and Embedded Dev)',
+    role: 'Programmer I (Full-Stack & Embedded)',
     attribution:
       '4-member capstone team: Rajella Joy D. Iglesias (PM/Doc I), Carl Andrie M. Santos (Programmer I), Francine O. Aclaracion (Programmer II), Jeffrey B. Gonzales (Doc II).',
     liveUrlLabel: 'Open Live Dashboard',
@@ -163,14 +163,14 @@ export const projects: Project[] = [
         'An automated earthquake alarm, live monitoring dashboard, and mobile safety check-in app built for a 5-story university building.',
       awardsContext: 'CCS Research Exhibit 2026',
       meta: [
-        { label: 'Role', value: 'Lead Full-Stack and Embedded Dev' },
+        { label: 'Role', value: 'Programmer I (Full-Stack & Embedded)' },
         { label: 'Timeline', value: 'May 2026 to Dec 2026' },
         { label: 'Team', value: '4-member capstone team' },
       ],
       video: {
         youtubeId: 'nyQJ9LBnItI',
         watchUrl: 'https://youtu.be/nyQJ9LBnItI',
-        title: 'SAFE: Smart Earthquake Response System — Full System Walkthrough',
+        title: 'SAFE: Smart Earthquake Response System: Full System Walkthrough',
         poster: '/images/safe/walkthrough-poster.jpg',
         caption: 'Full system walkthrough: hardware detection, Web Admin Dashboard, and SAFE Alert mobile app.',
       },
@@ -195,18 +195,13 @@ export const projects: Project[] = [
           value: '4.69 / 5.00',
           detail: 'Rated Highly Acceptable under ISO/IEC 25010 across 96 occupants and 5 IT professionals.',
         },
-        {
-          label: 'CCS Research Exhibit 2026',
-          value: '2 awards',
-          detail: 'Best in Embedded Programming and 5th Place in the IT Capstone Category.',
-        },
       ],
       showcase: [
         {
-          src: '/images/safe/dashboard-overview.png',
-          alt: 'SAFE Command Center web dashboard on a laptop next to a phone showing the Earthquake Detected take-cover alert.',
-          caption: 'SAFE Command Center dashboard and mobile emergency alert screen.',
-          fit: 'contain',
+          src: '/images/safe/IMG_20261210_075645_155.jpg',
+          alt: 'SAFE booth at the CCS Research Exhibit 2026 displaying the green sensing unit, live telemetry laptop, and research poster.',
+          caption: 'CCS Research Exhibit 2026 booth with the live SAFE hardware unit, vibration telemetry, and research poster.',
+          fit: 'cover',
         },
         {
           src: '/images/safe/mobile-pwa-screens.png',
@@ -319,14 +314,14 @@ export const projects: Project[] = [
     title: 'TALA: Philippine Offline Health Guide',
     shortTitle: 'TALA',
     subtitle:
-      'A barangay-neutral Philippine health guide PWA that works offline during typhoons and brownouts, with 1-tap Filipino and English triage, nationwide emergency hotlines, and a 1-click Recruiter Sandbox.',
+      'Offline-first Philippine health guide PWA with bilingual FIL/EN symptom triage, verified emergency hotlines, Supabase RBAC, and 106 passing automated tests.',
     category: 'Web & Cloud',
     featured: true,
     featuredTier: 'pair',
     timeline: 'Mar 2026 to Dec 2026',
     role: 'Lead Full-Stack Developer and Product Designer',
     attribution:
-      'Independently rebuilt and shipped as a nationwide civic-tech PWA (originally prototyped for Capstone 1 with a 4-member OLFU team).',
+      'Independently rebuilt by Carl Andrie M. Santos (originally prototyped in Capstone 1 with a 4-member OLFU team).',
     liveUrlLabel: 'Open Live App',
     liveUrl: 'https://tala-system-sigma.vercel.app',
     sandboxUrlLabel: 'Open Recruiter Sandbox',
@@ -352,76 +347,71 @@ export const projects: Project[] = [
     stackText:
       'React, TypeScript, Vite, React Router, Tailwind CSS, Lucide React, React.lazy code-splitting, vite-plugin-pwa (Workbox), Dexie.js (IndexedDB), Persistent Storage API, Supabase (PostgreSQL, Row Level Security, Auth, Edge Functions, database triggers), and Vitest.',
     overview:
-      'TALA is a general-purpose, barangay-neutral Philippine Offline Health Guide PWA built for families on entry-level phones during typhoons, flooding, and brownouts. Originally prototyped for Capstone 1 before our team pivoted Capstone 2 to SAFE when local health office protocol clearance was unavailable for academic deployment, I independently rebuilt and shipped TALA as a reusable nationwide civic-tech web app.',
+      'TALA is a barangay-neutral Philippine Offline Health Guide PWA built for families on entry-level phones during typhoons, flooding, and brownouts.',
     overviewBlocks: [
       {
         label: 'The problem',
-        text: 'During typhoons, flooding, and brownouts, families lose mobile data just when they need reliable triage guidance, first-aid steps, and emergency hotlines. Static PDFs and login-gated portals fail on entry-level phones under poor connectivity.',
+        text: 'During typhoons, flooding, and brownouts, families lose mobile data when they need reliable triage guidance, first-aid steps, and emergency numbers. Static PDFs and login-gated portals fail on entry-level phones under poor connectivity.',
       },
       {
         label: 'What I built',
-        text: 'Originally prototyped for Capstone 1 before our team pivoted Capstone 2 to SAFE due to local health office protocol clearance constraints, I independently rebuilt and shipped TALA as a barangay-neutral Philippine Offline Health Guide. Residents get offline triage, a 1-tap FIL | EN switch, verified nationwide hotlines, and device-only My Local Contacts, while reviewers can test Health Staff and Super Admin views via an isolated ?sandbox=1 preview.',
+        text: 'After our Capstone 2 team pivoted to SAFE because local health office clearance was unavailable for academic deployment, I independently rebuilt TALA as a reusable barangay-neutral Philippine health guide. Families get offline bilingual care cards, verified emergency lines, and device-only local contacts with zero account signup.',
       },
     ],
-    keyDesignDetail:
-      'Offline FIL | EN triage, nationwide PH hotlines, 1-click ?sandbox=1 recruiter preview, 106 / 106 passing Vitest tests, and WCAG 2.1 AA compliance.',
     validationSummary: [
       {
-        label: 'Offline bilingual care',
-        value: '1-tap FIL | EN',
+        label: 'Entry bundle & cache',
+        value: '179.8 kB (-85.8%)',
         detail:
-          'Works offline during typhoons and brownouts with step-by-step triage care cards, real nationwide PH hotlines (911, Red Cross 143, NDRRMC, DOH, BFP, NCMH 1553, Coast Guard, UP-PGH Poison Control), and device-only My Local Contacts saved in local IndexedDB (never uploaded to any server).',
-      },
-      {
-        label: 'Live 3-tier access & sandbox',
-        value: '?sandbox=1 preview',
-        detail:
-          'Live Supabase-backed 3-tier Role-Based Access Control (Zero-Login Resident, Health Staff, Super Admin) with an isolated recruiter preview mode so hiring managers can test every role without credentials or modifying live data.',
+          'Cut initial entry bundle from 1,264 kB via strict React.lazy code-splitting and reduced Workbox precache by 53.2% (1,740 KiB to 814.8 KiB) with zero admin or chart chunks in the resident service worker.',
       },
       {
         label: 'Automated & WCAG checks',
         value: '106 / 106 passing',
         detail:
-          'Verified across 17 Vitest test suites and hardened to WCAG 2.1 AA accessibility and ISO/IEC 25010 product quality standards.',
+          'Verified across 17 Vitest suites and audited to WCAG 2.1 AA accessibility and ISO/IEC 25010 quality standards.',
+      },
+      {
+        label: 'Recruiter preview mode',
+        value: '?sandbox=1',
+        detail:
+          'Isolated interactive demo for Health Staff and Super Admin views so reviewers can inspect all three access tiers without credentials or modifying live records.',
       },
     ],
     architectureLayers: [
       {
-        title: 'Bundle Optimization and Offline-First PWA',
+        title: 'Offline-First PWA and Local Persistence',
         summary:
-          'Strict React.lazy code-splitting isolates admin and Recharts charting bundles from the resident entry chunk and Service Worker precache. Dexie.js over IndexedDB powers the Day-0 fallback seed, device-only My Local Contacts (never uploaded to any server), and an interactive Offline Preview outbox sync queue.',
+          'Separates admin and Recharts bundles from the resident shell so entry-level phones install and open quickly. Dexie.js over IndexedDB drives the Day-0 seed, local-only emergency contacts, and an offline outbox sync queue.',
         specs: [
-          'Entry bundle reduction: 1,264 kB to 179.8 kB (-85.8%) via strict React.lazy splitting',
-          'Workbox precache reduction: 1,740 KiB to 814.8 KiB (-53.2%) with 0 admin or Recharts chunks in sw.js',
-          'Dexie.js (IndexedDB) Day-0 fallback seed + outbox sync queue + Persistent Storage API',
-          'Device-only My Local Contacts saved locally in IndexedDB with zero server upload',
+          'Strict React.lazy route and Recharts chunk isolation',
+          'vite-plugin-pwa (Workbox) precache + Persistent Storage API',
+          'Dexie.js (IndexedDB) Day-0 fallback seed + offline outbox sync queue',
+          'Device-only My Local Contacts stored in local IndexedDB (never uploaded)',
         ],
       },
       {
-        title: 'Supabase 3-Tier RBAC, Edge Functions, and Audit Integrity',
+        title: 'Supabase 3-Tier RBAC, Edge Functions, and Audit Logs',
         summary:
-          'Backed by Supabase PostgreSQL with Row Level Security separating zero-login resident reads from authenticated Health Staff and Super Admin operations. Staff accounts are provisioned via Supabase Edge Functions, deactivated accounts fail closed at the database layer, triggers append tamper-proof records to audit_logs, and ?sandbox=1 isolates reviewer sessions from live records.',
+          'PostgreSQL Row Level Security separates anonymous resident reads from authenticated Health Staff and Super Admin writes. Staff provisioning runs through Edge Functions, deactivated accounts fail closed at the database layer, and database triggers append immutable audit logs.',
         specs: [
           '3-tier RBAC: Zero-Login Resident, Health Staff, Super Admin',
-          'Supabase PostgreSQL RLS policies + Edge Function staff provisioning',
-          'Fail-closed account deactivation + tamper-proof trigger-backed audit_logs',
-          'Isolated ?sandbox=1 Recruiter Demo Sandbox (Health Staff and Super Admin roles)',
+          'PostgreSQL RLS policies + Edge Function staff provisioning',
+          'Fail-closed account deactivation + trigger-backed audit_logs',
         ],
       },
       {
-        title: 'Privacy-by-Design, Accessibility, and Automated Verification',
+        title: 'Privacy Boundaries and National Directory',
         summary:
-          'Built around RA 10173 (Data Privacy Act) zero-PII boundaries: residents never create accounts or upload personal medical data, and clinician handoffs use an Anonymous Health Summary. Verified across 17 Vitest test suites and audited to WCAG 2.1 AA and ISO/IEC 25010 standards.',
+          'Designed around RA 10173 (Data Privacy Act) zero-PII rules: residents never create accounts or upload medical records, and clinic handoffs use an Anonymous Health Summary card alongside verified national emergency lines.',
         specs: [
-          'RA 10173 zero-PII boundaries + Anonymous Health Summary handoff card',
-          '106 / 106 passing Vitest tests across 17 suites',
-          'WCAG 2.1 AA accessibility and ISO/IEC 25010 quality verification',
-          'Nationwide PH hotlines: 911, Red Cross 143, NDRRMC, DOH, BFP, NCMH 1553, Coast Guard, UP-PGH Poison Control',
+          'RA 10173 zero-PII resident flow + Anonymous Health Summary handoff card',
+          'Verified PH hotlines: 911, Red Cross 143, NDRRMC, DOH, BFP, NCMH 1553, Coast Guard, UP-PGH Poison Control',
         ],
       },
     ],
     teamCreditsText:
-      'Original Capstone 1 prototype team (OLFU Valenzuela): Rajella Joy D. Iglesias (PM/Doc I), Carl Andrie M. Santos (Programmer I), Francine O. Aclaracion (Programmer II), Jeffrey B. Gonzales (Doc II). Independently rebuilt and shipped as a nationwide civic-tech PWA by Carl Andrie M. Santos.',
+      'Original Capstone 1 prototype team (OLFU Valenzuela): Rajella Joy D. Iglesias (PM/Doc I), Carl Andrie M. Santos (Programmer I), Francine O. Aclaracion (Programmer II), Jeffrey B. Gonzales (Doc II).',
     coverImage: {
       src: '/images/tala/cover.png',
       alt: 'TALA Philippine Offline Health Guide showing the resident home screen with FIL and EN switcher, Start Health Triage, Health Guides, Hotlines and Contacts, and Emergency SOS next to the mobile Step 5 Care Card.',
@@ -557,12 +547,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-    coverImage: {
-      src: '/images/design-system/figma-tokens.png',
-      alt: 'Figma component sheet and Minimalist Light token documentation for Carl Santos portfolio.',
-      caption: 'Figma token sheet and component documentation.',
-      fit: 'contain',
-    },
     gallery: [],
     showLiveTokenSpecimen: true,
   },

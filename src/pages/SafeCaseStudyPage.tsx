@@ -202,9 +202,9 @@ export function SafeCaseStudyPage() {
                   src={item.src}
                   alt={item.alt}
                   aspectClass="aspect-[16/10]"
-                  fit="contain"
+                  fit={item.fit || 'contain'}
                   surface="white"
-                  paddingClass="p-4 md:p-6"
+                  paddingClass={item.fit === 'cover' ? '' : 'p-4 md:p-6'}
                   onClick={() =>
                     setPreviewItem({
                       title: project.shortTitle,

@@ -159,7 +159,7 @@ export function ContactPage() {
         <div className="mx-auto max-w-[1152px] px-5 md:px-8">
           <h1 className="font-display text-[#0F172A]">Contact</h1>
           <p className="mt-4 max-w-[58ch] text-base leading-[1.65] text-[#475569]">
-            Direct contact details for OJT, internship, frontend, UI/UX, or IT and cloud opportunities.
+            Available Jan 2027 for a 500-hour Frontend, UI/UX, or IT/Cloud OJT.
           </p>
         </div>
       </section>
@@ -173,18 +173,16 @@ export function ContactPage() {
               <h2 className="font-subhead mb-6 text-[#0F172A]">Direct details</h2>
 
               <dl className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-                <div className="space-y-2 py-5">
+                <div className="space-y-1.5 py-5">
                   <dt className="text-xs font-medium text-[#64748B]">Email</dt>
-                  <dd className="space-y-2">
+                  <dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="inline-flex min-h-[44px] items-center font-mono text-sm text-[#0F172A] underline decoration-[#E2E8F0] underline-offset-4 transition-colors duration-150 hover:text-[#2563EB] hover:decoration-[#2563EB] md:min-h-[36px]"
                     >
                       {siteConfig.email}
                     </a>
-                    <div>
-                      <CopyEmailButton variant="button" label="Copy email" />
-                    </div>
+                    <CopyEmailButton variant="button" label="Copy email" />
                   </dd>
                 </div>
 
@@ -241,8 +239,7 @@ export function ContactPage() {
             <div>
               <h2 className="font-subhead text-[#0F172A]">Compose an inquiry</h2>
               <p className="mt-2 text-sm text-[#475569]">
-                This static portfolio validates your message locally and opens your email client or copies the draft
-                with no external form tracker.
+                Fill out the fields below to format a message for your email app or clipboard.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -418,8 +415,7 @@ export function ContactPage() {
                   <div className="space-y-1">
                     <p className="text-sm font-semibold text-[#0F172A]">Email draft ready</p>
                     <p className="text-sm text-[#475569]">
-                      Nothing was sent automatically because this site runs without a backend mail server. Open your
-                      default mail app or copy the formatted message below.
+                      Draft formatted. Open it in your email app or copy the text below.
                     </p>
                   </div>
 

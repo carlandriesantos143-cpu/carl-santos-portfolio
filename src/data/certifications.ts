@@ -1,4 +1,4 @@
-export type CertCategory = 'Google' | 'Cisco and Security' | 'Certiport / IT' | 'AI and Leadership';
+export type CertCategory = 'Google' | 'Cisco' | 'Certiport' | 'ASEAN';
 
 export interface Certification {
   id: string;
@@ -27,9 +27,9 @@ export interface AcademicAward {
 export const certificationCategories: Array<'All' | CertCategory> = [
   'All',
   'Google',
-  'Cisco and Security',
-  'Certiport / IT',
-  'AI and Leadership',
+  'Cisco',
+  'Certiport',
+  'ASEAN',
 ];
 
 export const certifications: Certification[] = [
@@ -91,7 +91,7 @@ export const certifications: Certification[] = [
     title: 'Cisco Certified Support Technician (CCST): Cybersecurity',
     issuer: 'Cisco Systems',
     date: 'Jul 25, 2026',
-    category: 'Cisco and Security',
+    category: 'Cisco',
     credentialId: 'nyNB-uTHV',
     verifyUrl: 'https://verify.certiport.com',
     imagePath: '',
@@ -101,7 +101,7 @@ export const certifications: Certification[] = [
     title: 'CCNA: Introduction to Networks',
     issuer: 'Cisco Networking Academy / OLFU Valenzuela',
     date: 'Dec 17, 2025',
-    category: 'Cisco and Security',
+    category: 'Cisco',
     credentialId: '',
     verifyUrl: '',
     verificationNote: 'Completion certificate',
@@ -112,7 +112,7 @@ export const certifications: Certification[] = [
     title: 'Python Essentials 1',
     issuer: 'Cisco Networking Academy / OLFU Valenzuela',
     date: 'Dec 03, 2025',
-    category: 'Cisco and Security',
+    category: 'Cisco',
     credentialId: '',
     verifyUrl: '',
     verificationNote: 'Completion certificate',
@@ -123,7 +123,7 @@ export const certifications: Certification[] = [
     title: 'IT Specialist: Python',
     issuer: 'Certiport',
     date: 'Jul 18, 2026',
-    category: 'Certiport / IT',
+    category: 'Certiport',
     credentialId: 'MCGA-s4NA',
     verifyUrl: 'https://verify.certiport.com',
     imagePath: '',
@@ -133,7 +133,7 @@ export const certifications: Certification[] = [
     title: 'IT Specialist: Networking',
     issuer: 'Certiport',
     date: '2026',
-    category: 'Certiport / IT',
+    category: 'Certiport',
     credentialId: '',
     verifyUrl: '',
     verificationNote: 'Available on request',
@@ -144,7 +144,7 @@ export const certifications: Certification[] = [
     title: 'ASEAN Ahead: AI Career Readiness',
     issuer: 'ASEAN Foundation and LinkedIn',
     date: 'Aug 21, 2026',
-    category: 'AI and Leadership',
+    category: 'ASEAN',
     credentialId: '',
     verifyUrl: 'https://ada.aseanfoundation.org',
     imagePath: '',
@@ -174,25 +174,30 @@ export const academicAwards: AcademicAward[] = [
   },
 ];
 
-export interface CertificationIssuerGroup {
-  issuerLabel: string;
-  titles: string[];
+export interface HighlightCredential {
+  id: string;
+  label: string;
+  issuer: string;
+  date: string;
 }
 
-export function getCertificationIssuerGroups(): CertificationIssuerGroup[] {
-  const specs: Array<{ issuerLabel: string; match: (cert: Certification) => boolean }> = [
-    { issuerLabel: 'Google', match: (cert) => cert.category === 'Google' },
-    { issuerLabel: 'Cisco', match: (cert) => cert.category === 'Cisco and Security' },
-    { issuerLabel: 'Certiport', match: (cert) => cert.category === 'Certiport / IT' },
-    { issuerLabel: 'ASEAN', match: (cert) => cert.category === 'AI and Leadership' },
-  ];
-
-  return specs
-    .map((group) => ({
-      issuerLabel: group.issuerLabel,
-      titles: certifications
-        .filter(group.match)
-        .map((cert) => cert.title.replace(/^Google\s+/i, '').replace(/^Cisco Certified Support Technician \(CCST\):/i, 'CCST')),
-    }))
-    .filter((group) => group.titles.length > 0);
-}
+export const highlightCredentials: HighlightCredential[] = [
+  {
+    id: 'google-ux-design',
+    label: 'Google UX Design',
+    issuer: 'Google / Coursera',
+    date: 'Aug 2026',
+  },
+  {
+    id: 'cisco-ccst-cybersecurity',
+    label: 'Cisco CCST: Cybersecurity',
+    issuer: 'Cisco Systems',
+    date: 'Jul 2026',
+  },
+  {
+    id: 'certiport-it-specialist-python',
+    label: 'IT Specialist: Python',
+    issuer: 'Certiport',
+    date: 'Jul 2026',
+  },
+];

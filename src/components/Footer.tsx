@@ -1,9 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { CopyEmailButton } from './CopyEmailButton';
 
 export function Footer() {
+  const { pathname } = useLocation();
+  const isContactPage = pathname === '/contact';
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
       <div className="mx-auto max-w-[1152px] px-5 py-12 md:px-8 md:py-16">
@@ -41,12 +43,14 @@ export function Footer() {
               <span>LinkedIn</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
             </a>
-            <Link
-              to="/contact"
-              className="inline-flex min-h-[44px] items-center text-[#0F172A] transition-colors duration-150 hover:text-[#2563EB] md:min-h-[36px]"
-            >
-              Contact
-            </Link>
+            {!isContactPage && (
+              <Link
+                to="/contact"
+                className="inline-flex min-h-[44px] items-center text-[#0F172A] transition-colors duration-150 hover:text-[#2563EB] md:min-h-[36px]"
+              >
+                Contact
+              </Link>
+            )}
           </div>
         </div>
       </div>

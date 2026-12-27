@@ -12,19 +12,20 @@ export function AboutPage() {
             <div className="max-w-[64ch] space-y-5">
               <h1 className="font-display text-[#0F172A]">About</h1>
               <p className="text-base leading-[1.7] text-[#475569]">
-                I am {siteConfig.name}, a fourth-year Bachelor of Science in Information Technology student at Our Lady
-                of Fatima University Valenzuela. My work focuses on React and TypeScript frontend architecture, Figma
-                product design, and practical cloud and IoT deployments.
+                I build practical software that stays dependable when conditions are not ideal: slow campus Wi-Fi,
+                power outages, or high-stress emergencies. Whether starting from a Figma wireframe or debugging
+                hardware telemetry, I care most about interfaces people can understand in seconds.
               </p>
               <p className="text-base leading-[1.7] text-[#475569]">
-                For our 4-member capstone project, SAFE: Smart Earthquake Response System, I served as Programmer I,
-                writing the ESP32 FreeRTOS sensing firmware, the Node.js and SQLite backend deployed on an Azure Ubuntu
-                VM behind Cloudflare Tunnel, the 8-page Web Admin Dashboard, and the 10-page SAFE Alert occupant PWA.
+                Working across both UI design and full-stack engineering helps me balance clean typography with real
+                constraints like offline storage, database security rules, and accessible keyboard navigation. Shipping
+                SAFE with a four-member capstone team and independently rebuilding TALA taught me how to take a system
+                from prototype to deployment.
               </p>
               <p className="text-base leading-[1.7] text-[#475569]">
-                Across web and desktop builds like TALA and Smart Study Desk, I prioritize clear visual hierarchy,
-                offline resilience for low-connectivity environments, and privacy-by-design data handling aligned with
-                RA 10173.
+                For my upcoming internship, I want to contribute to a team building production React and TypeScript
+                interfaces, design systems, or cloud-backed IT tools while picking up stronger code review and
+                operations habits.
               </p>
 
               <div className="flex flex-wrap items-center gap-6 pt-2">
@@ -57,7 +58,6 @@ export function AboutPage() {
                   className="h-full w-full object-contain object-bottom pt-10 mix-blend-multiply"
                 />
               </div>
-              <p className="mt-3 text-xs text-[#64748B]">{siteConfig.location}</p>
             </div>
           </div>
         </div>
@@ -96,20 +96,22 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Working Method (Chronological 3-Step Sequence) */}
+      {/* Target OJT Scope and Readiness (2-Column Hairline Index) */}
       <section className="bg-[#FFFFFF] py-14 md:py-20">
         <div className="mx-auto max-w-[1152px] px-5 md:px-8">
-          <h2 className="font-section mb-8 text-[#0F172A]">Working method</h2>
+          <h2 className="font-section mb-8 text-[#0F172A]">Target OJT scope and readiness</h2>
 
-          <ol className="grid grid-cols-1 gap-10 border-t border-[#E2E8F0] pt-8 md:grid-cols-3 md:gap-10">
-            {siteConfig.workingMethod.map((item) => (
-              <li key={item.title} className="space-y-2.5">
-                <p className="text-xs font-medium text-[#64748B]">{item.step}</p>
-                <h3 className="font-subhead text-[#0F172A]">{item.title}</h3>
-                <p className="text-[15px] leading-[1.65] text-[#475569]">{item.description}</p>
-              </li>
+          <dl className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+            {siteConfig.ojtReadiness.map((row) => (
+              <div
+                key={row.label}
+                className="grid grid-cols-1 gap-2 py-5 md:grid-cols-[240px_1fr] md:gap-10"
+              >
+                <dt className="text-sm font-semibold text-[#0F172A]">{row.label}</dt>
+                <dd className="text-[15px] leading-[1.65] text-[#475569]">{row.value}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
     </div>

@@ -30,9 +30,6 @@ export function SkillsPage() {
       <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-12 md:py-16">
         <div className="mx-auto max-w-[1152px] px-5 md:px-8">
           <h1 className="font-display text-[#0F172A]">Skills and certifications</h1>
-          <p className="mt-4 max-w-[60ch] text-base leading-[1.65] text-[#475569]">
-            Core languages, frameworks, cloud infrastructure, verified industry credentials, and academic honors.
-          </p>
         </div>
       </section>
 
@@ -60,13 +57,8 @@ export function SkillsPage() {
       {/* Filterable Certifications Index (Operate mode) */}
       <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-14 md:py-20">
         <div className="mx-auto max-w-[1152px] px-5 md:px-8">
-          <div className="flex flex-col gap-5 pb-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h2 className="font-section text-[#0F172A]">Certifications</h2>
-              <p className="mt-2 text-sm text-[#475569]">
-                Filter by track. Verified credentials link directly to their issuing registry.
-              </p>
-            </div>
+          <div className="flex flex-col gap-5 pb-8 lg:flex-row lg:items-center lg:justify-between">
+            <h2 className="font-section text-[#0F172A]">Certifications</h2>
 
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter certifications">
               {certificationCategories.map((category) => {
@@ -181,10 +173,7 @@ export function SkillsPage() {
                 key={award.id}
                 className="grid grid-cols-1 gap-3 py-6 md:grid-cols-[1.4fr_1.2fr_120px_180px] md:items-center md:gap-6"
               >
-                <div className="space-y-1">
-                  <span className="inline-flex items-center border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-medium text-[#2563EB]">
-                    {award.event}
-                  </span>
+                <div>
                   <h3 className="text-base font-semibold text-[#0F172A]">{award.title}</h3>
                 </div>
 

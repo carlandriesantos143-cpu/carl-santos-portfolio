@@ -13,7 +13,7 @@ const designSystemSwatches = [
   { name: 'Secondary ink', hex: '#475569', usage: 'Readable body copy and project descriptions' },
   { name: 'Muted metadata', hex: '#64748B', usage: 'Dates, technical metadata, captions (WCAG AA)' },
   { name: 'Focal accent', hex: '#2563EB', usage: 'Active navigation, links, and verified honors' },
-  { name: 'Availability dot', hex: '#16A34A', usage: 'Single status indicator on the hero portrait' },
+  { name: 'Availability dot', hex: '#16A34A', usage: 'Single availability status indicator in the hero' },
 ];
 
 export function CaseStudyPage() {
@@ -165,7 +165,7 @@ export function CaseStudyPage() {
       </section>
 
       {/* Primary Visual */}
-      {!project.showLiveTokenSpecimen && (
+      {!project.showLiveTokenSpecimen && project.coverImage && (
         <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-12 md:py-16">
           <div className="mx-auto max-w-[1152px] px-5 md:px-8">
             <figure className="space-y-3">

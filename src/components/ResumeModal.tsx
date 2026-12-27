@@ -68,7 +68,7 @@ export function ResumeModal({ isOpen, onClose, fallbackFocusRef }: ResumeModalPr
           className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#64748B] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:border-[#0F172A]"
         >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Open PDF</span>
+          <span>Open PDF</span>
         </a>
         <a
           href={siteConfig.resumePath}
@@ -114,15 +114,15 @@ export function ResumeModal({ isOpen, onClose, fallbackFocusRef }: ResumeModalPr
 
       {pdfStatus === 'ready' && !isDesktop && (
         <div className="divide-y divide-[#E2E8F0] bg-[#FFFFFF] p-5">
-          <div className="space-y-2.5 pb-5">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#0F172A]">
+          <div className="space-y-2 pb-5">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" aria-hidden="true" />
               <span>{siteConfig.availabilityLabel}</span>
             </div>
             <div>
               <p className="text-base font-semibold text-[#0F172A]">{siteConfig.name}</p>
               <p className="mt-1 text-sm leading-[1.6] text-[#475569]">
-                Seeking a 500-hour Frontend, UI/UX, or IT/Cloud internship (2nd Semester, SY 2026-2027).
+                Frontend, UI/UX, and IT/Cloud internship candidate.
               </p>
               <p className="mt-1.5 font-mono text-xs text-[#64748B]">
                 {siteConfig.email} | {siteConfig.phone}
@@ -144,9 +144,9 @@ export function ResumeModal({ isOpen, onClose, fallbackFocusRef }: ResumeModalPr
             <div className="space-y-1">
               <p className="text-sm font-medium text-[#0F172A]">SAFE: Smart Earthquake Response System</p>
               <p className="text-sm leading-[1.6] text-[#475569]">
-                Programmer I (4-member capstone). Autonomous ESP32 seismic unit, Azure Ubuntu VM backend, Web Admin
-                Dashboard, and Occupant PWA. Passed 3/3 DOST-PHIVOLCS simulator trials; rated 4.69/5.00 under ISO/IEC
-                25010; won 2 CCS Research Exhibit 2026 awards.
+                Programmer I (Full-Stack &amp; Embedded), 4-member capstone. Autonomous ESP32 seismic unit, Azure
+                Ubuntu VM backend, Web Admin Dashboard, and Occupant PWA. Passed 3/3 DOST-PHIVOLCS simulator trials;
+                rated 4.69/5.00 under ISO/IEC 25010; won 2 CCS Research Exhibit 2026 awards.
               </p>
             </div>
             <div className="space-y-1">
@@ -167,7 +167,7 @@ export function ResumeModal({ isOpen, onClose, fallbackFocusRef }: ResumeModalPr
             ))}
           </div>
 
-          <div className="space-y-1.5 py-5">
+          <div className="space-y-1.5 pt-5">
             <h3 className="text-sm font-semibold text-[#0F172A]">Academic honors</h3>
             <ul className="space-y-1.5 text-sm text-[#475569]">
               {academicAwards.map((award) => (
@@ -177,26 +177,6 @@ export function ResumeModal({ isOpen, onClose, fallbackFocusRef }: ResumeModalPr
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="flex flex-col gap-2.5 pt-5">
-            <a
-              href={siteConfig.resumePath}
-              download="Carl_Andrie_Santos_Resume.pdf"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#0F172A] px-4 text-sm font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#2563EB]"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download PDF</span>
-            </a>
-            <a
-              href={siteConfig.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#64748B] bg-[#FFFFFF] px-4 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:border-[#0F172A]"
-            >
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              <span>Open PDF in browser</span>
-            </a>
           </div>
         </div>
       )}

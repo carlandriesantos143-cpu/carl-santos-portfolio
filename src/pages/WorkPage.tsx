@@ -68,8 +68,7 @@ export function WorkPage() {
         <div className="mx-auto max-w-[1152px] px-5 md:px-8">
           <h1 className="font-display text-[#0F172A]">Work</h1>
           <p className="mt-4 max-w-[60ch] text-base leading-[1.65] text-[#475569]">
-            Selected web systems, embedded IoT prototypes, and Figma design work built at Our Lady of Fatima
-            University Valenzuela and independently.
+            Shipped web apps, embedded IoT prototypes, and UI systems.
           </p>
         </div>
       </section>
@@ -166,7 +165,7 @@ export function WorkPage() {
                     <Link to={`/work/${project.slug}`} className="block">
                       {project.showLiveTokenSpecimen ? (
                         <DesignSystemSpecimenPreview />
-                      ) : (
+                      ) : project.coverImage ? (
                         <MediaFrame
                           src={project.coverImage.src}
                           alt={project.coverImage.alt}
@@ -176,7 +175,7 @@ export function WorkPage() {
                           paddingClass={project.slug === 'tala' ? 'p-0' : ''}
                           priority
                         />
-                      )}
+                      ) : null}
                     </Link>
                   </div>
 
@@ -234,7 +233,7 @@ export function WorkPage() {
                     <Link to={`/work/${project.slug}`} className="block">
                       {project.showLiveTokenSpecimen ? (
                         <DesignSystemSpecimenPreview />
-                      ) : (
+                      ) : project.coverImage ? (
                         <MediaFrame
                           src={project.coverImage.src}
                           alt={project.coverImage.alt}
@@ -244,7 +243,7 @@ export function WorkPage() {
                           paddingClass={project.slug === 'tala' ? 'p-0' : ''}
                           priority={index < 2}
                         />
-                      )}
+                      ) : null}
                     </Link>
 
                     <div className="space-y-2">

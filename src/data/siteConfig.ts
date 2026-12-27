@@ -4,10 +4,9 @@ export interface StackCategory {
   summary: string;
 }
 
-export interface WorkingStep {
-  step: string;
-  title: string;
-  description: string;
+export interface OjtReadinessRow {
+  label: string;
+  value: string;
 }
 
 export interface SiteConfig {
@@ -33,8 +32,9 @@ export interface SiteConfig {
     timeline: string;
     coursework: string[];
   };
+  homeCoreStack: Array<{ label: string; summary: string }>;
   technicalStack: StackCategory[];
-  workingMethod: WorkingStep[];
+  ojtReadiness: OjtReadinessRow[];
 }
 
 export const siteConfig: SiteConfig = {
@@ -48,12 +48,12 @@ export const siteConfig: SiteConfig = {
   githubHandle: 'github.com/carlandriesantos143-cpu',
   linkedinUrl: 'https://linkedin.com/in/carl-andrie-santos-1b2240329',
   linkedinHandle: 'linkedin.com/in/carl-andrie-santos-1b2240329',
-  availabilityLabel: 'Available for OJT / Internship (Jan 2027)',
+  availabilityLabel: 'Available Jan 2027 for 500-hour OJT',
   resumePath: '/resume/Carl_Andrie_Santos_Resume.pdf',
   portraitPath: '/images/Profile.jpg',
-  heroHeadline: 'Building clean interfaces and resilient web systems.',
+  heroHeadline: 'Frontend, UI/UX, and cloud web systems built to hold up offline.',
   heroIntro:
-    'Fourth-year BS Information Technology student at Our Lady of Fatima University Valenzuela seeking a 500-hour Frontend, UI/UX, or IT/Cloud internship for the 2nd Semester of SY 2026-2027. I design in Figma and build offline-capable React, TypeScript, and Microsoft Azure web systems.',
+    "I'm Carl Andrie Santos, a BSIT senior at OLFU Valenzuela. I design in Figma and build React, TypeScript, and Azure systems, including a DOST-PHIVOLCS tested earthquake alert platform.",
   education: {
     degree: 'Bachelor of Science in Information Technology',
     institution: 'Our Lady of Fatima University',
@@ -68,6 +68,20 @@ export const siteConfig: SiteConfig = {
       'Systems Integration and Capstone Project',
     ],
   },
+  homeCoreStack: [
+    {
+      label: 'Frontend & UI/UX',
+      summary: 'React, TypeScript, Tailwind CSS, Vite, Figma, Progressive Web Apps (PWA)',
+    },
+    {
+      label: 'Backend & Cloud',
+      summary: 'Node.js, REST APIs, Supabase (PostgreSQL, RLS), SQLite, Microsoft Azure, Cloudflare Tunnel',
+    },
+    {
+      label: 'Embedded & Tools',
+      summary: 'ESP32 (FreeRTOS), Python, Git, GitHub, Linux basics, Chrome DevTools',
+    },
+  ],
   technicalStack: [
     {
       label: 'Languages',
@@ -117,24 +131,22 @@ export const siteConfig: SiteConfig = {
       summary: 'Git, GitHub, Chrome DevTools, Linux basics, PlatformIO, PyCharm, VS Code',
     },
   ],
-  workingMethod: [
+  ojtReadiness: [
     {
-      step: 'Step 1',
-      title: 'Design first',
-      description:
-        'Map real content, navigation flows, and responsive layouts in Figma before writing component code so visual hierarchy stays deliberate.',
+      label: 'Preferred roles',
+      value: 'Frontend, UI/UX, or IT/Cloud internship',
     },
     {
-      step: 'Step 2',
-      title: 'Build resilient',
-      description:
-        'Write typed React and backend code with offline storage, payload validation, and clean error states so systems stay usable under poor connectivity.',
+      label: 'Availability',
+      value: 'Jan 2027, 500-hour OJT',
     },
     {
-      step: 'Step 3',
-      title: 'Validate and ship',
-      description:
-        'Test hardware and web flows against real environmental constraints, audit accessibility across desktop and mobile viewports, and deploy cleanly.',
+      label: 'Location',
+      value: 'Valenzuela City, PH (Onsite or Hybrid)',
+    },
+    {
+      label: 'Day-1 stack',
+      value: 'Figma, React, TypeScript, Tailwind CSS, Azure and Linux basics',
     },
   ],
 };
